@@ -1,0 +1,18 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata: {name: ebs-sc}
+provisioner: ebs.csi.aws.com
+volumeBindingMode: WaitForFirstConsumer    # chờ pod rồi mới tạo volume
+reclaimPolicy: Delete
+parameters: {type: gp3}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: pvc-dyn}
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: ebs-sc                 # <-- trỏ StorageClass, KHÔNG trỏ PV
+  resources: {requests: {storage: 2Gi}}
+---
+volumes:
+  - {name: v, persistentVolumeClaim: {claimName: pvc-dyn}}

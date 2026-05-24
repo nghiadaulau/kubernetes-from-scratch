@@ -1,0 +1,23 @@
+# pod aff-ssd: yêu cầu CỨNG disktype In [ssd]
+spec:
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchExpressions:
+          - {key: disktype, operator: In, values: [ssd]}
+# pod aff-nvme: yêu cầu disktype In [nvme]  (không node nào có)
+---
+spec:
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector: {matchLabels: {app: spread-aa}}
+        topologyKey: kubernetes.io/hostname
+---
+# no-tol: pod thường, KHÔNG toleration
+# with-tol: có toleration + nodeSelector ép nhắm worker-1
+spec:
+  nodeSelector: {disktype: hdd}     # worker-1
+  tolerations:
+  - {key: dedicated, operator: Equal, value: team-a, effect: NoSchedule}

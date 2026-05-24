@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Pod
+metadata: {name: init-demo}
+spec:
+  volumes:
+  - {name: shared, emptyDir: {}}
+  initContainers:
+  - name: init-prep
+    image: busybox:1.36
+    command: ["sh","-c","echo 'du-lieu-do-init-chuan-bi' > /work/data.txt; sleep 15"]
+    volumeMounts: [{name: shared, mountPath: /work}]
+  containers:
+  - name: app
+    image: busybox:1.36
+    command: ["sh","-c","cat /work/data.txt; sleep 3600"]
+    volumeMounts: [{name: shared, mountPath: /work}]
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: sidecar-demo}
+spec:
+  initContainers:
+  - name: logshipper
+    image: busybox:1.36
+    restartPolicy: Always        # <-- dòng này biến init container thành sidecar
+    command: ["sh","-c","while true; do echo shipping logs; sleep 10; done"]
+  containers:
+  - name: app
+    image: busybox:1.36
+    command: ["sh","-c","echo app dang chay; sleep 3600"]

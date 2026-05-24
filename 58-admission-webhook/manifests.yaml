@@ -1,0 +1,15 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingWebhookConfiguration
+metadata: {name: require-team-label}
+webhooks:
+- name: require-team.kkloud.io
+  rules:
+  - apiGroups: [""], apiVersions: ["v1"], operations: ["CREATE"], resources: ["pods"]
+  clientConfig:
+    service: {namespace: webhook-demo, name: webhook, port: 443, path: "/"}
+    caBundle: <base64 ca.crt>
+  admissionReviewVersions: ["v1"]
+  sideEffects: None
+  failurePolicy: Fail
+  namespaceSelector:
+    matchLabels: {webhook: enabled}

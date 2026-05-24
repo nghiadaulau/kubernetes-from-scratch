@@ -1,0 +1,8 @@
+metadata:
+  labels:
+    app.kubernetes.io/name: mysql            # tên ứng dụng
+    app.kubernetes.io/instance: mysql-abcxyz # phân biệt nhiều bản cài
+    app.kubernetes.io/version: "8.0.36"      # phiên bản app
+    app.kubernetes.io/component: database    # vai trò trong kiến trúc
+    app.kubernetes.io/part-of: wordpress     # thuộc hệ lớn hơn
+    app.kubernetes.io/managed-by: kubectl    # công cụ quản lý

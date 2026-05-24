@@ -1,0 +1,4 @@
+# web-prod: app=web, env=prod, tier=frontend
+# web-dev:  app=web, env=dev,  tier=frontend
+# api-prod: app=api, env=prod, tier=backend
+# cache:    app=redis            (KHÔNG có nhãn tier/env)

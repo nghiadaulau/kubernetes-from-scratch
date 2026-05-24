@@ -1,0 +1,6 @@
+# Ingress: Đưa HTTP Từ Ngoài Vào (Bằng Cilium)
+
+Bài viết: https://kkloudtarus.net/blog/ingress-cilium
+
+- `manifests.yaml` — 1 manifest dùng trong bài.
+- `commands.sh` — lệnh hands-on (chạy trên cụm test, không phải script tự động hoá đầy đủ).

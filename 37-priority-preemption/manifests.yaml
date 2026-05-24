@@ -1,0 +1,21 @@
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata: {name: low-prio}
+value: 100
+description: "workload thường, có thể bị trục xuất"
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata: {name: high-prio}
+value: 1000000
+description: "workload quan trọng, được ưu tiên"
+---
+# low-1, low-2: priorityClassName: low-prio, requests cpu 1500m
+---
+# important: priorityClassName: high-prio, requests cpu 1500m
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata: {name: high-priority-nonpreempting}
+value: 1000000
+preemptionPolicy: Never        # ưu tiên xếp trước, nhưng KHÔNG trục xuất ai

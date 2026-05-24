@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata: {name: memhog}
+spec:
+  nodeName: worker-0          # ghim thẳng, bỏ qua scheduler
+  restartPolicy: Never
+  containers:
+  - name: c
+    image: busybox:1.36
+    command: ["sh","-c","dd if=/dev/zero of=/m/f bs=1M count=1500; sleep 600"]
+    volumeMounts: [{name: m, mountPath: /m}]
+  volumes:
+  - {name: m, emptyDir: {medium: Memory}}     # tmpfs -> tính vào RAM node

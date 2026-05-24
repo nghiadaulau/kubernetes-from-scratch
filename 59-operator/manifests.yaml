@@ -1,0 +1,24 @@
+spec:
+  group: kkloud.io
+  names: {plural: echoes, singular: echo, kind: Echo, shortNames: [ec]}
+  versions:
+  - name: v1
+    served: true
+    storage: true
+    subresources: {status: {}}
+    schema:
+      openAPIV3Schema:
+        type: object
+        properties:
+          spec:
+            required: [message]
+            properties:
+              message:  {type: string}
+              replicas: {type: integer, minimum: 1, maximum: 5, default: 1}
+          status:
+            properties: {ready: {type: string}}
+---
+rules:
+- {apiGroups: ["kkloud.io"], resources: ["echoes"],        verbs: ["get","list","watch"]}
+- {apiGroups: ["kkloud.io"], resources: ["echoes/status"], verbs: ["get","update","patch"]}
+- {apiGroups: ["apps"],      resources: ["deployments"],    verbs: ["get","list","create","update","patch","delete"]}

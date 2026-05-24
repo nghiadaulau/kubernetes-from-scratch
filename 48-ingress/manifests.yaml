@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: demo-ingress
+  namespace: ing-demo
+spec:
+  ingressClassName: cilium
+  rules:
+  - host: apps.kkloud.local          # fanout theo path
+    http:
+      paths:
+      - {path: /foo, pathType: Prefix, backend: {service: {name: foo, port: {number: 80}}}}
+      - {path: /bar, pathType: Prefix, backend: {service: {name: bar, port: {number: 80}}}}
+  - host: foo.kkloud.local            # virtual host theo host
+    http:
+      paths:
+      - {path: /, pathType: Prefix, backend: {service: {name: foo, port: {number: 80}}}}
+  - host: bar.kkloud.local
+    http:
+      paths:
+      - {path: /, pathType: Prefix, backend: {service: {name: bar, port: {number: 80}}}}

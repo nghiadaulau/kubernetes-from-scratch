@@ -1,0 +1,16 @@
+kind: Role
+metadata: {namespace: sec56, name: pod-creator}
+rules:
+- apiGroups: [""]
+  resources: ["pods", "pods/log"]
+  verbs: ["create", "get", "list"]
+---
+spec:
+  restartPolicy: Never
+  containers:
+  - name: c
+    image: busybox:1.36
+    command: ["sh", "-c", "echo LEAKED=$SECRET"]
+    env:
+    - name: SECRET
+      valueFrom: {secretKeyRef: {name: topsecret, key: password}}

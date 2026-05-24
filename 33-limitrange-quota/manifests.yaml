@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: LimitRange
+metadata: {name: cpu-mem-limits, namespace: team-a}
+spec:
+  limits:
+  - type: Container
+    default:        {cpu: "200m", memory: "128Mi"}   # limit mặc định
+    defaultRequest: {cpu: "100m", memory: "64Mi"}     # request mặc định
+    max:            {cpu: "500m", memory: "256Mi"}    # trần mỗi container
+    min:            {cpu: "50m",  memory: "32Mi"}     # sàn mỗi container
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata: {name: team-a-quota, namespace: team-a}
+spec:
+  hard:
+    requests.cpu: "400m"       # tổng request CPU mọi pod
+    requests.memory: 512Mi
+    limits.cpu: "1"            # tổng limit CPU
+    limits.memory: 1Gi
+    pods: "3"                  # tối đa 3 pod
+    count/configmaps: "2"      # tối đa 2 ConfigMap

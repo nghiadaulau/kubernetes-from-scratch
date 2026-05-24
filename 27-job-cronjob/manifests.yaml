@@ -1,0 +1,68 @@
+apiVersion: batch/v1
+kind: Job
+metadata: {name: job-once}
+spec:
+  template:
+    spec:
+      restartPolicy: Never        # Job chỉ chấp nhận Never hoặc OnFailure
+      containers:
+      - name: w
+        image: busybox:1.36
+        command: ["sh","-c","echo lam viec; sleep 3; echo xong; exit 0"]
+---
+apiVersion: batch/v1
+kind: Job
+metadata: {name: job-parallel}
+spec:
+  completions: 4          # cần 4 lần hoàn tất
+  parallelism: 2          # nhưng tối đa 2 pod chạy song song
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: w
+        image: busybox:1.36
+        command: ["sh","-c","sleep 3"]
+---
+apiVersion: batch/v1
+kind: Job
+metadata: {name: job-fail}
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: w
+        image: busybox:1.36
+        command: ["sh","-c","echo se loi; exit 1"]
+---
+apiVersion: batch/v1
+kind: Job
+metadata: {name: job-ttl}
+spec:
+  ttlSecondsAfterFinished: 20      # xong 20s sau là tự xóa
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: w
+        image: busybox:1.36
+        command: ["sh","-c","echo nhanh gon; exit 0"]
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: cron-demo}
+spec:
+  schedule: "* * * * *"
+  successfulJobsHistoryLimit: 3      # giữ 3 Job thành công gần nhất
+  failedJobsHistoryLimit: 1          # giữ 1 Job lỗi gần nhất
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+          - name: w
+            image: busybox:1.36
+            command: ["sh","-c","date; echo chao tu cronjob"]

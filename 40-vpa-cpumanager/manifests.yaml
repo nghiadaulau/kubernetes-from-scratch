@@ -1,0 +1,9 @@
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata: {name: vpa-demo}
+spec:
+  targetRef: {apiVersion: apps/v1, kind: Deployment, name: vpa-demo}
+  updatePolicy: {updateMode: "Off"}        # chỉ khuyến nghị, KHÔNG tự sửa
+---
+# pinned: requests==limits cpu=1, memory=128Mi  => Guaranteed, cpu nguyên
+# shared: requests cpu=200m                      => Burstable, cpu phân số

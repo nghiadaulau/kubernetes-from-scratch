@@ -1,0 +1,31 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: widgets.kkloud.io          # bắt buộc: <plural>.<group>
+spec:
+  group: kkloud.io
+  scope: Namespaced
+  names: {plural: widgets, singular: widget, kind: Widget, shortNames: [wg]}
+  versions:
+  - name: v1
+    served: true                   # version này được phục vụ
+    storage: true                  # đúng một version làm storage
+    subresources: {status: {}}     # tách /status thành subresource riêng
+    additionalPrinterColumns:
+    - {name: Size,  type: integer, jsonPath: .spec.size}
+    - {name: Color, type: string,  jsonPath: .spec.color}
+    - {name: Phase, type: string,  jsonPath: .status.phase}
+    schema:
+      openAPIV3Schema:
+        type: object
+        properties:
+          spec:
+            type: object
+            required: [size, color]
+            properties:
+              size:  {type: integer, minimum: 1, maximum: 5}
+              color: {type: string, enum: [red, green, blue]}
+          status:
+            type: object
+            properties:
+              phase: {type: string}

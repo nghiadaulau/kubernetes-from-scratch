@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata: {name: rs-demo}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: rs-demo}}
+  template:
+    metadata: {labels: {app: rs-demo}}
+    spec:
+      containers: [{name: c, image: busybox:1.36, command: ["sleep","3600"]}]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cm-final
+  finalizers: ["kkloud.io/cleanup-demo"]
+data: {k: "v"}
